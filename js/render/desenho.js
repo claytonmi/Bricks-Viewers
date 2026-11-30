@@ -15,13 +15,13 @@ function etiqueta(texto, x, y) {
 
 // Nome do viewer embaixo da bola (no modo intervalo, o que aparece no OBS)
 function etiquetaAbaixo(texto, x, y) {
-  ctx.font = '11px sans-serif';
+  ctx.font = '14px sans-serif';
   const w = ctx.measureText(texto).width + 8;
   ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
-  ctx.fillRect(x - w / 2, y + 2, w, 14);
+  ctx.fillRect(x - w / 2, y + 2, w, 18);
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
-  ctx.fillText(texto, x, y + 13);
+  ctx.fillText(texto, x, y + 16);
   ctx.textAlign = 'left';
 }
 
@@ -416,10 +416,15 @@ function desenharBolas(agora) {
       const marcas = (speedPronto ? '⚡' : '') + (b.bombas > 0 ? '💣' + b.bombas : '') +
                      (b.gravidade ? '🌀' : '') + (b.choque ? '🔋' : '');
       if (marcas) {
-        ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 11px sans-serif';
+        // grande e com fundo escuro: em live 720p a tela encolhe e o símbolo pequeno some no fundo da fase
+        ctx.font = 'bold 17px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(marcas, b.x, b.y - 12);
+        const w = ctx.measureText(marcas).width + 8;
+        const y = b.y - TAM_BOLA / 2 - 4; // base do texto, logo acima da bola
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(b.x - w / 2, y - 17, w, 21);
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(marcas, b.x, y);
         ctx.textAlign = 'left';
       }
     }
@@ -454,9 +459,9 @@ function desenharRaiosChoque() {
 function desenharAvisos(agora) {
   for (const b of viewers) {
     if (agora >= b.avisoAte || b.estado === 'caiu') continue;
-    const y = b.y - 26;
+    const y = b.y - 36; // acima dos símbolos de poder
     ctx.globalAlpha = Math.min(1, (b.avisoAte - agora) / AVISO_SOME);
-    ctx.font = 'bold 13px sans-serif';
+    ctx.font = 'bold 16px sans-serif';
     ctx.textAlign = 'center';
     ctx.lineWidth = 3;
     ctx.lineJoin = 'round';
@@ -479,38 +484,45 @@ function desenharItens() {
     const multi = it.tipo === 'multibola';
     ctx.fillStyle = multi ? '#22d3ee' : '#facc15';
     ctx.beginPath();
-    ctx.arc(it.x, it.y, ITEM_TAM / 2, 0, Math.PI * 2);
+    ctx.arc(it.x, it.y, ITEM_DESENHO / 2, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)'; // contorno: separa o item do fundo da fase
+    ctx.lineWidth = 2;
+    ctx.stroke();
     ctx.fillStyle = '#000';
-    ctx.font = multi ? 'bold 10px sans-serif' : 'bold 14px sans-serif';
+    ctx.font = multi ? 'bold 15px sans-serif' : 'bold 22px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(multi ? '×2' : '+', it.x, it.y + (multi ? 4 : 5));
+    ctx.fillText(multi ? '×2' : '+', it.x, it.y + (multi ? 5 : 8));
     ctx.textAlign = 'left';
   }
 }
 
 // Item velocidade: bolinha laranja com um raio escuro
 function desenharVelocidadeItem(x, y) {
-  const r = ITEM_TAM / 2;
+  const r = ITEM_DESENHO / 2;
+  const s = ITEM_DESENHO / 16; // o raio foi desenhado para uma bolinha de 16 px
   ctx.fillStyle = '#f97316';
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
   ctx.fillStyle = '#1c1917';
   ctx.beginPath();
-  ctx.moveTo(x + 1.5, y - 6);
-  ctx.lineTo(x - 3.5, y + 1);
-  ctx.lineTo(x - 0.2, y + 1);
-  ctx.lineTo(x - 1.5, y + 6);
-  ctx.lineTo(x + 3.5, y - 1);
-  ctx.lineTo(x + 0.2, y - 1);
+  ctx.moveTo(x + 1.5 * s, y - 6 * s);
+  ctx.lineTo(x - 3.5 * s, y + 1 * s);
+  ctx.lineTo(x - 0.2 * s, y + 1 * s);
+  ctx.lineTo(x - 1.5 * s, y + 6 * s);
+  ctx.lineTo(x + 3.5 * s, y - 1 * s);
+  ctx.lineTo(x + 0.2 * s, y - 1 * s);
   ctx.closePath();
   ctx.fill();
 }
 
 // Item que tira ponto: bomba preta com pavio e faísca laranja, com brilho pulsando
 function desenharBombaItem(x, y) {
-  const r = ITEM_TAM / 2;
+  const r = ITEM_DESENHO / 2;
   const pulso = 0.5 + 0.5 * Math.sin(performance.now() / 120);
   ctx.save();
   ctx.shadowColor = '#f97316';

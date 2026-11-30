@@ -151,6 +151,31 @@
   font-size: 13px;
   color: #22d3ee;
 }
+/* Menu: "Copiar comandos para o bot" e "Enviar feedback" lado a lado, como links */
+.links-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+.links-menu .btn-feedback {
+  margin-top: 0;
+}
+.btn-link {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  color: #22d3ee;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.btn-link:hover {
+  background: none;
+  color: var(--destaque-hover);
+}
 
 /* Cor e skin da raquete (ou da barra, no modo intervalo) */
 .aparencia.bloqueada .opcao {

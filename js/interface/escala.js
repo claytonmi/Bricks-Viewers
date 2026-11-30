@@ -21,8 +21,8 @@ ajustarEscala();
 // ----- Painel de comandos sempre inteiro -----
 // No OBS ninguém rola o painel da esquerda: se o texto não couber (ex: com o aviso "Use seus poderes!"
 // do modo intervalo), a letra diminui até caber. Quando volta a sobrar espaço, a letra volta ao normal.
-const PAINEL_LETRA = 13;      // tamanho normal (px); títulos e observações acompanham (em "em" no CSS)
-const PAINEL_LETRA_MIN = 9;
+const PAINEL_LETRA = 17;      // tamanho normal (px); títulos e observações acompanham (em "em" no CSS)
+const PAINEL_LETRA_MIN = 12;
 function ajustarPainelComandos() {
   const p = document.getElementById('painelComandos');
   if (!p || !p.clientHeight) return; // escondido: ajusta quando aparecer

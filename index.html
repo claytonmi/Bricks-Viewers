@@ -82,7 +82,10 @@
             <button id="btLinkObs" disabled title="Copia um link para deixar o modo intervalo numa cena do OBS: o jogo conecta e começa sozinho." data-t-title="menu.linkObsDica" data-t="menu.linkObs">Copiar link para o OBS</button>
           </div>
           <p id="dicaLinkObs" class="dica-link-obs"></p>
-          <a class="btn-feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd-vS0iptBB_gezDnBC4j9xURUAn8eALuvJGB8ZbTT05ws64w/viewform" target="_blank" rel="noopener" data-t="menu.feedback">Enviar feedback ou bug</a>
+          <div class="links-menu">
+            <button id="btCopiarComandos" class="btn-link" type="button" title="Copia um texto com os comandos do jogo para colar num comando do seu bot do chat (Nightbot, StreamElements...)" data-t-title="menu.copiarComandosDica" data-t="menu.copiarComandos">Copiar comandos para o bot</button>
+            <a class="btn-feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd-vS0iptBB_gezDnBC4j9xURUAn8eALuvJGB8ZbTT05ws64w/viewform" target="_blank" rel="noopener" data-t="menu.feedback">Enviar feedback ou bug</a>
+          </div>
         </div>
       </div>
 
@@ -181,6 +184,16 @@
             </table>
             <p data-t="info.obsSomPadrao">Ao fechar o OBS, o som do jogo volta ao padrão. Para um ajuste que fica guardado, use o mixer do OBS.</p>
 
+            <h3 data-t="info.obsT6">Comandos do jogo no chat, pelo seu bot</h3>
+            <ol>
+              <li data-t="info.bot1">O jogo não escreve no chat, só lê. Para o chat saber os comandos, use o bot que você já tem (Nightbot, StreamElements, Fossabot...).</li>
+              <li data-t="info.bot2" data-t-html="1">Clique em <b>Copiar texto</b>, aqui embaixo, ou em <b>Copiar comandos para o bot</b>, no menu.</li>
+              <li data-t="info.bot3" data-t-html="1">No painel do bot, crie um comando (por exemplo <b>!bricks</b>) e cole o texto como resposta. Atalho direto no seu chat: <b>!commands add !bricks</b> e o texto (Nightbot) ou <b>!command add !bricks</b> e o texto (StreamElements).</li>
+              <li data-t="info.bot4" data-t-html="1">Para aparecer sozinho, crie também um <b>timer</b> no bot com o mesmo texto, a cada 10 ou 15 minutos.</li>
+            </ol>
+            <p class="texto-bot" id="textoBot"></p>
+            <button id="btCopiarTextoBot" type="button" data-t="info.botCopiar">Copiar texto</button>
+
             <h3 data-t="info.obsT5">Sugestões de configuração</h3>
             <ul>
               <li data-t="info.dicaTela" data-t-html="1"><b>Tela cheia:</b> clique com o botão direito na fonte e escolha <b>Transformar &gt; Ajustar à tela</b>.</li>
@@ -214,15 +227,15 @@
     <!-- Como jogar: texto para o streamer apresentar e comandos do chat (lado esquerdo do jogo) -->
     <aside id="painelComandos" class="painel-comandos">
       <h3>Bricks Viewers</h3>
-      <p data-t="painel.intro">Entre no jogo pelo chat e ganhe uma bola para jogar com o streamer. Quebre os tijolos: cada tijolo quebrado vale 1 ponto. Quem tiver mais pontos no final vence!</p>
+      <p data-t="painel.intro">Digite !entrar no chat e ganhe uma bola. Cada tijolo quebrado vale 1 ponto: quem tiver mais pontos vence!</p>
       <h4 data-t="painel.comandos">Comandos do chat</h4>
       <ul>
         <li id="cmdEntrar"><b>!entrar</b> <span data-t="painel.entrar">entra no jogo</span> <span class="obs" id="obsEntrar">(antes de começar)</span></li>
         <li><b>!azul</b> <b>!vermelho</b> <b>!amarelo</b> <b>!verde</b> <b>!roxo</b> <b>!laranja</b> <b>!rosa</b> <b>!ciano</b> <b>!branco</b> <b>!preto</b> <span data-t="painel.cor">muda a cor da bola</span> <span class="obs" data-t="painel.corRgb" data-t-html="1">(ou código RGB: <b>!#ff8800</b> ou <b>!cor 255 136 0</b>)</span></li>
-        <li><b>!speed</b> <span data-t="painel.speed">bola 2× mais rápida por 5 s</span> <span class="obs" id="obsSpeed">(a cada 5 batidas em tijolos)</span></li>
-        <li><b>!bomb</b> <span data-t="painel.bomb">empurra as bolas perto da sua</span> <span class="obs" id="obsBomb">(1 bomba a cada 10 batidas, até 2)</span></li>
-        <li><b>!gravity</b> <span data-t="painel.gravity">puxa as bolas perto da sua por 2 s e lança todas para longe</span> <span class="obs" id="obsGrav">(a cada 12 batidas, só 1)</span></li>
-        <li><b>!shock</b> <span data-t="painel.shock">sua bola fica elétrica por 1,5 s e deixa lentas as bolas que encostar</span> <span class="obs" id="obsShock">(a cada 13 batidas, só 1)</span></li>
+        <li><b>!speed</b> <span class="simbolo">⚡</span> <span data-t="painel.speed">bola 2× mais rápida por 5 s</span> <span class="obs" id="obsSpeed">(a cada 5 batidas em tijolos)</span></li>
+        <li><b>!bomb</b> <span class="simbolo">💣</span> <span data-t="painel.bomb">empurra as bolas perto da sua</span> <span class="obs" id="obsBomb">(1 bomba a cada 10 batidas, até 2)</span></li>
+        <li><b>!gravity</b> <span class="simbolo">🌀</span> <span data-t="painel.gravity">puxa as bolas perto da sua por 2 s e lança todas para longe</span> <span class="obs" id="obsGrav">(a cada 12 batidas, só 1)</span></li>
+        <li><b>!shock</b> <span class="simbolo">🔋</span> <span data-t="painel.shock">sua bola fica elétrica por 1,5 s e deixa lentas as bolas que encostar</span> <span class="obs" id="obsShock">(a cada 13 batidas, só 1)</span></li>
         <li id="cmdAusente" class="aviso-ausente escondido" data-t="painel.ausente" data-t-html="1"><b>Use seus poderes!</b> Quem tem poder e não usa nenhum perde os pontos da fase.</li>
       </ul>
     </aside>

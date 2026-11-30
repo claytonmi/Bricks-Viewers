@@ -127,6 +127,27 @@ function atualizarBotaoLink() {
   else if (el.textContent) { delete el.dataset.t; el.textContent = ''; }
 }
 
+// ----- Comandos para o bot do chat -----
+// O jogo não escreve no chat: o streamer copia este texto e cola num comando ou timer do bot dele.
+function textoComandosBot() {
+  const cores = Object.keys(CORES).map(c => '!' + c).join(' ');
+  return t('bot.texto', { cores });
+}
+function copiarComandosBot(botao, chaveBotao) {
+  copiarAntigo(textoComandosBot(), () => {
+    definirTexto(botao, 'ranking.copiado');
+    setTimeout(() => definirTexto(botao, chaveBotao), 2000);
+  });
+}
+document.getElementById('btCopiarComandos').onclick = e => copiarComandosBot(e.currentTarget, 'menu.copiarComandos');
+document.getElementById('btCopiarTextoBot').onclick = e => copiarComandosBot(e.currentTarget, 'info.botCopiar');
+// prévia na aba "Usar no OBS" (refeita quando o idioma muda)
+function mostrarTextoBot() {
+  document.getElementById('textoBot').textContent = textoComandosBot();
+}
+mostrarTextoBot();
+aoTrocarIdioma(mostrarTextoBot);
+
 // Monta o link com o que está escolhido no menu e copia
 document.getElementById('btLinkObs').onclick = () => {
   const status = document.getElementById('status');

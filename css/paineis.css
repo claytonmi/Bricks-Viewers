@@ -23,7 +23,7 @@
 .ranking-lateral h3 {
   margin: 0 0 6px;
   text-align: center;
-  font-size: 17px;
+  font-size: 22px;
 }
 .ranking-lateral ol {
   list-style: none;
@@ -38,7 +38,7 @@
   padding: 5px 8px;
   background: var(--fundo-linha);
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 20px;
 }
 .ranking-lateral li span:first-child {
   min-width: 0;            /* deixa o nome encolher e aparecer "..." */
@@ -70,7 +70,7 @@
 /* ----- Como jogar e comandos do chat (esquerda) ----- */
 .painel-comandos {
   grid-column: 1;
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.35;
 }
 .painel-comandos h3 {
@@ -95,9 +95,13 @@
 }
 .painel-comandos li {
   margin: 4px 0;
-  padding: 6px 8px;
+  padding: 5px 8px;
   background: var(--fundo-linha);
   border-radius: 8px;
+}
+/* Mesmo símbolo que aparece em cima da bola quando o poder está pronto */
+.painel-comandos .simbolo {
+  font-size: 1.1em;
 }
 .painel-comandos b {
   color: var(--destaque);

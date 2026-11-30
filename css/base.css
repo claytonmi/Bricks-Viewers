@@ -5,7 +5,7 @@
                     [ Voltei · créditos ]
    O jogo cresce até onde der, mantendo a proporção 1200x680; os painéis têm a altura do jogo. */
 :root {
-  --lateral: 200px;   /* largura de cada painel (Como jogar e Ranking) */
+  --lateral: 250px;   /* largura de cada painel (Como jogar e Ranking) */
   --rodape: 40px;     /* altura da linha embaixo do jogo (Voltei e créditos) */
   --vao: 16px;        /* espaço entre os blocos e as bordas */
   /* largura do jogo: o maior possível que caiba na largura e na altura da tela */

@@ -113,3 +113,13 @@
   color: var(--texto-suave);
   font-size: 12px;
 }
+
+/* Usar no OBS: prévia do texto para o bot do chat */
+.texto-bot {
+  padding: 8px 10px;
+  background: var(--fundo-linha);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  font-size: 13px;
+  user-select: all;   /* um clique seleciona tudo, caso o botão de copiar não funcione */
+}

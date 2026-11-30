@@ -46,7 +46,8 @@ const NOME_SUMIR = 2000;         // ...e nos últimos 2 s vai sumindo aos poucos
 const NOME_ESCONDIDO = 15000;    // depois fica escondido por 15 s e volta, em ciclo (ms)
 const BOMBA_TEMPO = 350;         // tempo da animação da explosão (ms)
 const ITEM_VEL = 160;            // velocidade de queda do item (px por segundo)
-const ITEM_TAM = 16;             // tamanho do item na tela
+const ITEM_TAM = 16;             // tamanho do item para pegar com a raquete
+const ITEM_DESENHO = 26;         // tamanho desenhado do item (maior, para ler o símbolo na live; não muda a área de pegar)
 const ITEM_PONTOS = 1;
 const ITENS_PONTOS_PARTIDA = 5; // quantos itens de pontos caem em cada partida, sempre (não importa o número de viewers)           // pontos do streamer ao pegar um item com a raquete
 // "Streamer pontua": rebatidas na raquete para +1 ponto, conforme os jogadores da partida.
