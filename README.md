@@ -17,7 +17,7 @@ Também dá para baixar o projeto e abrir o `index.html` com um duplo clique. N�
 
 ## Documentação
 
-- [Usar no OBS](docs/obs.md): fonte Navegador, tela de "já volto" e som
+- [Usar no OBS](docs/obs.md): fonte Navegador, tela de "já volto" e com som
 - [Comandos no chat](docs/comandos.md)
 - [Regras do jogo](docs/regras.md): pontos, poderes, itens e fases
 - [Modo intervalo](docs/modo-intervalo.md): só o chat joga, enquanto o streamer está fora
